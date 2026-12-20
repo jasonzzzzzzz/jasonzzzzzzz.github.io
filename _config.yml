@@ -16,7 +16,7 @@ author:
   affiliation: "University of Toronto"
   photo: /assets/img/jiechen-informal.jpeg
   avatar: /assets/img/jiechen-avatar.jpg   # square crop of the photo, shown in the round frame
-  email: ""                    # e.g. "name@mail.utoronto.ca"; the page assembles it with JavaScript so it is not plain text in the HTML
+  email: "jc.zhao@alumni.utoronto.ca"  # e.g. "name@mail.utoronto.ca"; the page assembles it with JavaScript so it is not plain text in the HTML
   googlescholar: "#TBD"        # TBD: your full profile URL (https://scholar.google.com/citations?user=...); also adds a "Google Scholar" button on the Publications page
   github: "jasonzzzzzzz"       # GitHub username
   linkedin: "#TBD"             # TBD: your full profile URL (https://www.linkedin.com/in/...)

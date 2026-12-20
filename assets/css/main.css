@@ -89,6 +89,9 @@ h2 { font-size: 26px; line-height: 1.15; letter-spacing: -.01em; margin: 0 0 22p
 .quote p { margin: 0; }
 .quote cite { display: block; font-style: normal; font-size: 14.5px; margin-top: 6px; }
 .note { color: var(--muted); font-size: 15px; }
+.contact { display: flex; align-items: center; gap: 10px; font-size: 17.5px; margin: 0; overflow-wrap: anywhere; }
+.contact svg.i { width: 20px; height: 20px; color: var(--muted); }
+.contact a { font-weight: 500; }
 
 /* Research cards (home page) */
 .rgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px; }

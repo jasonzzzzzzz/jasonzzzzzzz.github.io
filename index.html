@@ -81,3 +81,13 @@
         {%- endfor %}
         </div>
       </section>
+      {%- if site.author.email and site.author.email != "" %}
+      {%- assign em = site.author.email | split: "@" %}
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <!-- The address is `email:` under author: in _config.yml. The page puts it together
+             with JavaScript, so it is not plain text in the HTML that spam bots read. -->
+        <p class="contact">{% include icon.html name="mail" %}<a data-user="{{ em[0] }}" data-host="{{ em[1] }}" data-show>{{ em[0] }} [at] {{ em[1] }}</a></p>
+      </section>
+      {%- endif %}

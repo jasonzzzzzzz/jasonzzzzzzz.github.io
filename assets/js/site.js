@@ -13,6 +13,7 @@
     var addr = a.getAttribute('data-user') + '@' + a.getAttribute('data-host');
     a.href = 'mailto:' + addr;
     a.title = addr;
+    if (a.hasAttribute('data-show')) a.textContent = addr;
   });
 
   // "Show earlier news" (home page)
