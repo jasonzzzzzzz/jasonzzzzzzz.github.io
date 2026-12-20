@@ -1,0 +1,35 @@
+---
+title: Blog
+permalink: /blog/
+---
+{%- comment -%}
+  The Blog page: lists the posts in blog/_posts/, newest first.
+  To add a post, create a Markdown file in blog/_posts/ named
+  YYYY-MM-DD-short-title.md (for example 2027-01-15-hello-world.md) that starts with:
+    ---
+    title: "Hello, world"
+    description: "One sentence shown in the list below (optional)"
+    ---
+  and continues with the text. Its page is /blog/YYYY/short-title/.
+{%- endcomment %}
+      <section id="blog">
+        <h1>Blog</h1>
+        {%- if site.posts.size > 0 %}
+        <ol class="posts">
+          {%- for post in site.posts %}
+          {%- assign blurb = post.description | default: post.excerpt | strip_html | strip | truncatewords: 40 %}
+          <li>
+            <time class="d" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+            <div>
+              <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+              {%- if blurb != "" %}
+              <p>{{ blurb }}</p>
+              {%- endif %}
+            </div>
+          </li>
+          {%- endfor %}
+        </ol>
+        {%- else %}
+        <p class="empty box">No posts yet.</p>
+        {%- endif %}
+      </section>

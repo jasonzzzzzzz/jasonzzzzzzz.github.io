@@ -1,7 +1,8 @@
 {%- comment -%}
   The blue sidebar: photo, name, link buttons, navigation, local time.
   Settings live in _config.yml (author:), links in _data/navigation.yml.
-  A button appears only when its setting is filled in.
+  A button appears only when its setting is filled in. A navigation link is
+  also highlighted on the pages under it (a blog post highlights Blog).
 {%- endcomment -%}
 {%- assign a = site.author -%}
 {%- assign avatar = a.avatar | default: a.photo -%}
@@ -43,7 +44,8 @@
       {%- endif %}
       <nav class="nav" aria-label="Site">
         {%- for item in site.data.navigation %}
-        <a href="{{ item.url | relative_url }}"{% if item.section %} data-section="{{ item.section }}"{% endif %}{% if page.url == item.url %} class="on" aria-current="page"{% endif %}>{{ item.title }}</a>
+        {%- assign start = page.url | slice: 0, item.url.size %}
+        <a href="{{ item.url | relative_url }}"{% if item.section %} data-section="{{ item.section }}"{% endif %}{% if page.url == item.url %} class="on" aria-current="page"{% elsif start == item.url and item.url != "/" %} class="on" aria-current="true"{% endif %}>{{ item.title }}</a>
         {%- endfor %}
       </nav>
       {%- if a.timezone and a.timezone != "" %}

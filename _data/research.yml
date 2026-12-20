@@ -8,34 +8,36 @@
 #            Each becomes a small venue-and-year link to that paper on the
 #            Publications page.
 
+- title: Networked AI infrastructure
+  image: /assets/img/research/ai-infrastructure.svg
+  alt: A glowing triangle linking Model (a neural network), System (a software stack) and Hardware (a chip), with signals flowing both ways along each side; through network switches, remote storage feeds data to the system and the hardware exchanges data with other GPU servers.
+  text: Keeping GPUs fed when data and execution pipeline live across the network. (1) address stragglers due to network and storage delays, (2) enable dataset format and transformation free for LLM training, (3) reduce tail latency for LLM serving systems and agentic systems, and (4) build scientific analytical models for existing and future AI infrastructure.
+  papers:
+    - "Youmu: Efficient Columnar Data Pipeline for LLM Training"
+    #- "Optimizing Data I/O for LLM Datasets on Remote Storage"
+    #- "Rinas: Training with Dataset Shuffling Can Be General and Fast"
+
+
 - title: Network architecture in cloud computing
   image: /assets/img/research/cloud-network.svg
   alt: A datacenter network of spine and leaf switches above server racks, with the path between two servers highlighted.
-  text: How cloud hosts share network and accelerator resources, from intra-host traffic management for performance isolation to SmartNIC-enabled live migration and scheduling for nanosecond-scale RPCs.
+  text: How cloud hosts share network and accelerator resources, from intra-host traffic management for performance isolation to SmartNIC-enabled live migration and scheduling for microsecond-scale RPCs.
   papers:
     - "SmartNIC-enabled Live Migration for Storage Optimized VMs with Pyrocumulus"
     - "Accelerator-as-a-Service in Public Clouds: An Intra-Host Traffic Management View for Performance Isolation in the Wild"
-    - "SmartNIC-enabled Live Migration for Storage Optimized VMs"
+    #- "SmartNIC-enabled Live Migration for Storage Optimized VMs"
     - "Altocumulus: Scalable Scheduling for Nanosecond-scale Remote Procedure Calls"
 
-- title: Networked LLM infrastructure
-  image: /assets/img/research/llm-infrastructure.svg
-  alt: Data chunks flowing from storage nodes through a network switch to a server of four GPUs that generates tokens.
-  text: Keeping accelerators fed when training data lives across the network, with columnar data pipelines for LLM training, faster data I/O from remote storage, and dataset shuffling that is general and fast.
-  papers:
-    - "Youmu: Efficient Columnar Data Pipeline for LLM Training"
-    - "Optimizing Data I/O for LLM Datasets on Remote Storage"
-    - "Rinas: Training with Dataset Shuffling Can Be General and Fast"
 
 - title: Computer architecture simulation methodologies
   image: /assets/img/research/architecture-simulation.svg
   alt: A processor beside a program's performance trace, where one sampled window zooms into a cycle-level pipeline simulation.
-  text: Methods for evaluating server hardware before it is built, by simulating processors, memory and interconnects accurately, and fast enough to study datacenter workloads.
+  text: New methodologies for simulating different scales of computer architecture. More to come...
 
 - title: Sustainable chiplet server systems
   image: /assets/img/research/sustainable-chiplets.svg
   alt: A server package of compute chiplets around an I/O die, circled by a reuse loop with a leaf and a carbon gauge reading low.
-  text: Lowering the carbon footprint of cloud servers, from what chiplets can bring to multi-tenant clouds to the case of unsustainable CPU affinity.
+  text: Lowering the carbon footprint of cloud servers, from what chiplets can bring to multi-tenant clouds to the case of unsustainable usage on existing infrastructure.
   papers:
     - "The Case of Unsustainable CPU Affinity"
     - "What Can Chiplets Bring to Multi-Tenant Clouds?"

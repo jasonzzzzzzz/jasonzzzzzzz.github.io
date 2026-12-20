@@ -22,7 +22,7 @@
   authors: [Jiechen Zhao, Ran Shu, Katie Lim, Tom Anderson, Mingyu Gao, Natalie Enright Jerger]
   venue: "arXiv preprint arXiv:2407.10098"
   year: 2024
-  selected: true
+  selected: false
   badge: arXiv
   kind: preprint
   tags: [Cloud systems]
@@ -96,7 +96,7 @@
   authors: [Tianle Zhong, Jiechen Zhao, Qiang Su, Geoffrey C. Fox]
   venue: "AIOps at ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS), 2024."
   year: 2024
-  selected: true
+  selected: false
   badge: AIOps
   kind: workshop
   tags: [ML systems]
@@ -113,7 +113,7 @@
   authors: [Tianle Zhong, Jiechen Zhao, Qiang Su, Geoffrey C. Fox]
   venue: "arXiv preprint arXiv:2312.02368"
   year: 2023
-  selected: true
+  selected: false
   badge: arXiv
   kind: preprint
   tags: [ML systems]

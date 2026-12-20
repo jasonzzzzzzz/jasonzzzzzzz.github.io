@@ -204,6 +204,37 @@ h2 { font-size: 26px; line-height: 1.15; letter-spacing: -.01em; margin: 0 0 22p
 .trunk .me .nm { color: var(--accent); }
 .trunk .me::after { background: var(--accent); }
 
+/* Blog: the list of posts (blog/index.html) and one post (_layouts/post.html) */
+.posts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.posts li { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.posts .d { font: 500 13.5px/1.9 var(--mono); color: var(--muted); white-space: nowrap; }
+.posts h2 { font-size: 18px; line-height: 1.4; letter-spacing: -.005em; margin: 0 0 4px; }
+.posts h2 a { color: var(--ink); }
+.posts h2 a:hover { color: var(--accent); }
+.posts p { font-size: 15px; color: var(--muted); margin: 0; }
+.empty.box { padding: 26px 24px; border: 1px dashed color-mix(in srgb, var(--muted) 40%, transparent); border-radius: 16px; }
+.post { padding-bottom: 60px; }
+.post-meta { font: 500 13.5px/1.5 var(--mono); color: var(--muted); margin: 0 0 12px; }
+.post-meta a { color: inherit; }
+.post-meta a:hover { color: var(--accent); }
+.prose { font-size: 17px; line-height: 1.72; margin-top: 28px; }
+.prose > :first-child { margin-top: 0; }
+.prose h2 { font-size: 24px; margin: 1.7em 0 .55em; }
+.prose h3 { font-size: 19px; margin: 1.5em 0 .5em; }
+.prose p, .prose ul, .prose ol, .prose pre, .prose blockquote, .prose table, .prose figure { margin: 0 0 1.1em; }
+.prose ul, .prose ol { padding-left: 1.4em; }
+.prose li + li { margin-top: .3em; }
+.prose a { text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: .2em; }
+.prose a:hover { text-decoration-color: currentColor; }
+.prose img { border-radius: 12px; margin: 1.4em auto; }
+.prose blockquote { padding: 2px 0 2px 18px; border-left: 3px solid var(--line); color: var(--muted); }
+.prose code { font: 400 .88em var(--mono); padding: .12em .38em; border-radius: 6px; background: var(--chip); }
+.prose pre { padding: 16px 18px; border-radius: 12px; background: var(--chip); border: 1px solid var(--line); font: 13.5px/1.6 var(--mono); overflow-x: auto; }
+.prose pre code { font: inherit; padding: 0; background: none; }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 15px; }
+.prose th, .prose td { padding: 8px 14px 8px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 2.2em 0; }
+
 footer.foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--line); padding-top: 22px; color: var(--muted); font-size: 14.5px; }
 
 /* Tablets and phones: the sidebar becomes a band at the top */
@@ -229,6 +260,8 @@ footer.foot { display: flex; justify-content: space-between; flex-wrap: wrap; ga
   .badge { aspect-ratio: auto; display: inline-flex; gap: 6px; padding: 5px 10px; justify-self: start; font-size: 14px; }
   .badge small { margin: 0; }
   .news li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .posts li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .prose { font-size: 16.5px; }
   .lede { font-size: 18px; }
   .main h1 { font-size: 30px; }
   .count { margin-left: 0; }

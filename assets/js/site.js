@@ -96,11 +96,12 @@
 
   // Highlight the sidebar link of the section being read: the last section
   // whose top has passed 30% of the window height (or the last one once the
-  // page is scrolled to the bottom).
+  // page is scrolled to the bottom). Only <section> elements count, so a
+  // heading such as "## News" inside a blog post does not.
   var navLinks = all('.nav a[data-section]');
   var sections = navLinks
     .map(function (l) { return document.getElementById(l.getAttribute('data-section')); })
-    .filter(Boolean)
+    .filter(function (s) { return s && s.tagName === 'SECTION'; })
     .sort(function (a, b) { return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1; });
   if (sections.length) {
     var queued = false;
@@ -129,7 +130,7 @@
   // current page's link into view, and fade the edge while more links are hidden.
   var nav = document.querySelector('.nav');
   if (nav) {
-    var here = nav.querySelector('[aria-current="page"]');
+    var here = nav.querySelector('[aria-current]');
     if (here && nav.scrollWidth > nav.clientWidth) {
       nav.scrollLeft += here.getBoundingClientRect().left - nav.getBoundingClientRect().left - 12;
     }

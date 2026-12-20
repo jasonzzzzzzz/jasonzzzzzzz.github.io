@@ -17,9 +17,9 @@ author:
   photo: /assets/img/jiechen-informal.jpeg
   avatar: /assets/img/jiechen-avatar.jpg   # square crop of the photo, shown in the round frame
   email: ""                    # e.g. "name@mail.utoronto.ca"; the page assembles it with JavaScript so it is not plain text in the HTML
-  googlescholar: ""            # full profile URL; also adds a "Google Scholar" button on the Publications page
+  googlescholar: "#TBD"        # TBD: your full profile URL (https://scholar.google.com/citations?user=...); also adds a "Google Scholar" button on the Publications page
   github: "jasonzzzzzzz"       # GitHub username
-  linkedin: ""                 # full profile URL
+  linkedin: "#TBD"             # TBD: your full profile URL (https://www.linkedin.com/in/...)
   location: "Toronto"          # shown with your local time at the bottom of the sidebar
   timezone: "America/Toronto"  # empty hides the clock
 
@@ -39,6 +39,13 @@ defaults:
       path: ""
     values:
       layout: default
+  # Blog posts (files in blog/_posts/) use the post layout and live at /blog/<year>/<title>/
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      permalink: /blog/:year/:title/
 
 exclude:
   - README.md
