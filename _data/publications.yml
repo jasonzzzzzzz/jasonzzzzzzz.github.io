@@ -1,0 +1,83 @@
+# Publications, in display order (newest first).
+#
+#   title:    paper title
+#   authors:  list of names; names found in _data/people.yml become links,
+#             and your own name is bolded automatically
+#   venue:    the venue line, written exactly as it should appear
+#   year:     publication year
+#   selected: true  -> shown on the home page and under [Show Selected]
+#             false -> shown only on the Publications page
+#   links:    optional list of {label, url}; label is shown as [label].
+#             Local files: put them in papers/ and use url: /papers/<file>.pdf
+#   note:     optional line shown in red under the entry (e.g. an award)
+
+- title: "Accelerator-as-a-Service in Public Clouds: An Intra-Host Traffic Management View for Performance Isolation in the Wild"
+  authors: [Jiechen Zhao, Ran Shu, Katie Lim, Tom Anderson, Mingyu Gao, Natalie Enright Jerger]
+  venue: "arXiv preprint arXiv:2407.10098"
+  year: 2024
+  selected: true
+  links:
+    - { label: arXiv, url: "https://arxiv.org/abs/2407.10098" }
+
+- title: "SmartNIC-enabled Live Migration for Storage Optimized VMs with Pyrocumulus"
+  authors: [Jiechen Zhao, Ran Shu, Lei Qu, Ziyue Yang, Rui Ma, Natalie Enright Jerger, Derek Chiou, Peng Cheng, Yongqiang Xiong]
+  venue: "To appear: 23rd USENIX Symposium on Networked Systems Design and Implementation (NSDI), 2026."
+  year: 2026
+  selected: true
+
+- title: "Youmu: Efficient Columnar Data Pipeline for LLM Training"
+  authors: [Tianle Zhong, Jiechen Zhao, Qiang Su, Geoffrey C. Fox]
+  venue: "8th Machine Learning and Systems (MLSys), 2025."
+  year: 2025
+  selected: true
+  links:
+    - { label: pdf, url: /papers/mlsys25-columnar-training-dataset-io.pdf }
+
+- title: "SmartNIC-enabled Live Migration for Storage Optimized VMs"
+  authors: [Jiechen Zhao, Ran Shu, Lei Qu, Ziyue Yang, Natalie Enright Jerger, Derek Chiou, Peng Cheng, Yongqiang Xiong]
+  venue: "15th ACM SIGOPS Asia-Pacific Workshop on Systems (APSys), 2024."
+  year: 2024
+  selected: false
+  links:
+    - { label: pdf, url: /papers/smartnic-livemigration-apsys24.pdf }
+
+- title: "Optimizing Data I/O for LLM Datasets on Remote Storage"
+  authors: [Tianle Zhong, Jiechen Zhao, Qiang Su, Geoffrey C. Fox]
+  venue: "AIOps at ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS), 2024."
+  year: 2024
+  selected: true
+
+- title: "Rinas: Training with Dataset Shuffling Can Be General and Fast"
+  authors: [Tianle Zhong, Jiechen Zhao, Qiang Su, Geoffrey C. Fox]
+  venue: "arXiv preprint arXiv:2312.02368"
+  year: 2023
+  selected: true
+  links:
+    - { label: arXiv, url: "https://arxiv.org/abs/2312.02368" }
+
+- title: "The Case of Unsustainable CPU Affinity"
+  authors: [Jiechen Zhao, Katie Lim, Tom Anderson, Natalie Enright Jerger]
+  venue: "2nd Workshop on Sustainable Computer Systems Design and Implementation (HotCarbon), 2023."
+  year: 2023
+  selected: true
+  links:
+    - { label: pdf, url: /papers/unsustainable-affinity-hotcarbon23.pdf }
+    - { label: slide, url: /papers/hotcarbon23-unsustainable-affinity-slide-public.pdf }
+
+- title: "Altocumulus: Scalable Scheduling for Nanosecond-scale Remote Procedure Calls"
+  authors: [Jiechen Zhao, Iris Uwizeyimana, Karthik Ganesan, Mark C. Jeffrey, Natalie Enright Jerger]
+  venue: "55th IEEE/ACM International Symposium on Microarchitecture (MICRO), 2022."
+  year: 2022
+  selected: true
+  links:
+    - { label: pdf, url: "https://www.eecg.utoronto.ca/~mcj/papers/2022.altocumulus.micro.pdf" }
+    - { label: slide, url: /papers/altocumulus-slide-micro22-public.pdf }
+
+- title: "What Can Chiplets Bring to Multi-Tenant Clouds?"
+  authors: [Jiechen Zhao, Natalie Enright Jerger, Mingyu Gao]
+  venue: "1st Workshop on Cloud, IEEE/ACM International Symposium on Microarchitecture (MICRO), 2021."
+  year: 2021
+  selected: true
+  links:
+    - { label: pdf, url: "http://people.iiis.tsinghua.edu.cn/~gaomy/pubs/chiplet.cloud_micro21.pdf" }
+    - { label: slide, url: /papers/Chiplet-Slide.pdf }

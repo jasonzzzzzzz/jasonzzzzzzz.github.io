@@ -1,0 +1,32 @@
+---
+title: Publications
+permalink: /publications/
+redirect_from: /research.html
+---
+    <h2>Publications
+      {%- if site.author.googlescholar and site.author.googlescholar != "" %}
+      <a href="{{ site.author.googlescholar }}"><small>[Google Scholar]</small></a>
+      {%- endif %}
+      <button class="button-4" type="button" id="btn_selected" aria-pressed="false"><small>[Show Selected]</small></button>
+      <button class="button-4" type="button" id="btn_all" aria-pressed="true"><small>[Show All]</small></button>
+    </h2>
+
+    <!-- All entries in _data/publications.yml -->
+    {% include publication-list.html id="pub-list" %}
+
+    <script>
+      (function () {
+        var items = document.querySelectorAll('#pub-list > li');
+        var btnSelected = document.getElementById('btn_selected');
+        var btnAll = document.getElementById('btn_all');
+        function show(selectedOnly) {
+          for (var i = 0; i < items.length; i++) {
+            items[i].hidden = selectedOnly && !items[i].classList.contains('paper_wrapper_selected');
+          }
+          btnSelected.setAttribute('aria-pressed', String(selectedOnly));
+          btnAll.setAttribute('aria-pressed', String(!selectedOnly));
+        }
+        btnSelected.addEventListener('click', function () { show(true); });
+        btnAll.addEventListener('click', function () { show(false); });
+      })();
+    </script>

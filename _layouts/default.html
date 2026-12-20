@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  <link rel="stylesheet" href="{{ '/assets/css/normalize.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito">
+  <meta name="theme-color" content="#fafafa">
+  {%- include analytics.html %}
+</head>
+
+<body>
+
+  <!-- Header: photo, name, title. Edit these in _config.yml (author:) -->
+  <div id="introduction-wrapper">
+    <img id="main-profile-pic" src="{{ site.author.photo | relative_url }}" alt="{{ site.author.name }}">
+    <div id="bio">
+      <h1>{{ site.author.name }}</h1>
+      <p class="bio-line">{{ site.author.headline }}</p>
+      <p class="bio-line">{{ site.author.affiliation }}</p>
+    </div>
+  </div>
+
+  <!-- Navigation bar. Edit the tabs in _data/navigation.yml -->
+  <nav id="menu">
+    {%- for item in site.data.navigation %}
+    <div{% if page.url == item.url %} class="now"{% endif %}><a href="{{ item.url | relative_url }}">{{ item.title }}</a></div>
+    {%- endfor %}
+  </nav>
+
+  <div id="main">
+{{ content }}
+  </div>
+
+</body>
+
+</html>

@@ -1,0 +1,5 @@
+# Tabs in the navigation bar, left to right.
+- title: Home
+  url: /
+- title: Publications
+  url: /publications/
