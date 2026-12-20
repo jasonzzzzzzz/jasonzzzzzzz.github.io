@@ -5,6 +5,9 @@
 - title: About
   url: /#about
   section: about
+- title: Research
+  url: /#research
+  section: research
 - title: News
   url: /#news
   section: news

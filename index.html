@@ -25,6 +25,36 @@
         </blockquote>
       </section>
 
+      <section id="research">
+        <h2>Research</h2>
+        <!-- Edit in _data/research.yml; the pictures are in assets/img/research/ -->
+        <div class="rgrid">
+        {%- for r in site.data.research %}
+          <article class="rcard">
+            {%- if r.image %}
+            <img src="{{ r.image | relative_url }}" alt="{{ r.alt | escape }}" width="800" height="450" loading="lazy">
+            {%- endif %}
+            <div class="rtext">
+              <h3>{{ r.title }}</h3>
+              <p>{{ r.text }}</p>
+            </div>
+            {%- if r.papers %}
+            <ul class="rpapers" aria-label="Papers">
+              {%- for t in r.papers %}
+              {%- assign p = site.data.publications | where: "title", t | first %}
+              {%- if p %}
+              <li><a href="{{ '/publications/' | relative_url }}#{{ p.title | slugify }}" title="{{ p.title | escape }}" aria-label="{{ p.title | escape }} ({{ p.badge | default: 'Paper' }} {{ p.year }})">{{ p.badge | default: "Paper" }} {{ p.year }}</a></li>
+              {%- else %}
+              <li><span>{{ t }}</span></li>
+              {%- endif %}
+              {%- endfor %}
+            </ul>
+            {%- endif %}
+          </article>
+        {%- endfor %}
+        </div>
+      </section>
+
       <section id="news">
         <h2>News</h2>
         <!-- Edit in _data/news.yml. The newest 6 items show; older ones open with "Show earlier news". -->

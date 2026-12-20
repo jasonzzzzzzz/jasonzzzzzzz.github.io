@@ -4,22 +4,18 @@ permalink: /genealogy/
 redirect_from: /geneology.html
 ---
 {%- assign g = site.data.genealogy %}
-      <!-- The names, schools and years are in _data/genealogy.yml -->
+      <!-- The names, schools and years are in _data/genealogy.yml. The page shows
+           each line of advisors oldest first, so you appear at the bottom. -->
       <section id="genealogy">
         <h1>Academic genealogy</h1>
-        <p class="note">Each person advised the person listed above them. Degrees are Ph.D. unless noted.</p>
-
-        <ol class="tl trunk">
-          <li class="me"><span class="nm">{{ site.author.name }}</span></li>
-          <li><span class="nm">{{ g.advisor.name }}</span><span class="mt">{{ g.advisor.school }} · {{ g.advisor.year }}{% if g.advisor.degree %} · {{ g.advisor.degree }}{% endif %}</span></li>
-        </ol>
+        <p class="note">Each person advised the person listed below them. Degrees are Ph.D. unless noted.</p>
 
         <div class="branches">
           {%- for b in g.branches %}
           <div class="branch">
             <h2>{{ b.title }}</h2>
             <ol class="tl">
-              {%- for p in b.people %}
+              {%- for p in b.people reversed %}
               <li{% if p.name == "Unknown" %} class="unknown"{% endif %}>
                 <span class="nm">{{ p.name }}</span>
                 {%- if p.school or p.year %}
@@ -34,4 +30,9 @@ redirect_from: /geneology.html
           </div>
           {%- endfor %}
         </div>
+
+        <ol class="tl trunk">
+          <li><span class="nm">{{ g.advisor.name }}</span><span class="mt">{{ g.advisor.school }} · {{ g.advisor.year }}{% if g.advisor.degree %} · {{ g.advisor.degree }}{% endif %}</span></li>
+          <li class="me"><span class="nm">{{ site.author.name }}</span></li>
+        </ol>
       </section>

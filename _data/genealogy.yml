@@ -2,8 +2,9 @@
 #
 # `advisor` is your advisor. Each branch then follows one of your advisor's
 # advisors back in time: every person in `people` advised the person listed
-# just above them. When someone had two advisors, list the one whose line
-# continues and put the other under `also`.
+# just above them here. (The page shows each list the other way round, oldest
+# first, with you at the bottom.) When someone had two advisors, list the one
+# whose line continues and put the other under `also`.
 #   name, school, year:  shown for each person
 #   degree:              only needed when it is not a Ph.D.
 

@@ -125,6 +125,22 @@
     highlight();
   }
 
+  // On phones the sidebar links form a row that scrolls sideways: bring the
+  // current page's link into view, and fade the edge while more links are hidden.
+  var nav = document.querySelector('.nav');
+  if (nav) {
+    var here = nav.querySelector('[aria-current="page"]');
+    if (here && nav.scrollWidth > nav.clientWidth) {
+      nav.scrollLeft += here.getBoundingClientRect().left - nav.getBoundingClientRect().left - 12;
+    }
+    var fade = function () {
+      nav.classList.toggle('fade', nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 4);
+    };
+    nav.addEventListener('scroll', fade, { passive: true });
+    window.addEventListener('resize', fade);
+    fade();
+  }
+
   // Local time under the sidebar
   var clock = document.querySelector('.clock[data-tz]');
   if (clock && window.Intl) {

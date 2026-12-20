@@ -10,7 +10,7 @@
 {%- assign uid = pub.title | slugify -%}
 {%- capture topics -%}{%- for t in pub.tags -%}{{ t | slugify }} {% endfor -%}{%- endcapture -%}
 {%- assign badge_len = pub.badge | append: "" | size -%}
-<article class="pub" data-selected="{% if pub.selected %}true{% else %}false{% endif %}" data-topics="{{ topics | strip }}">
+<article class="pub" id="{{ uid }}" data-selected="{% if pub.selected %}true{% else %}false{% endif %}" data-topics="{{ topics | strip }}">
       {%- if pub.badge %}
       <div class="badge{% if pub.kind == 'workshop' %} ws{% elsif pub.kind == 'preprint' %} pre{% endif %}" style="--n:{{ badge_len }}"{% if pub.kind %} title="{{ pub.kind | capitalize }}"{% endif %}>{{ pub.badge }}<small>{{ pub.year }}</small></div>
       {%- else %}
