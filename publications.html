@@ -3,30 +3,42 @@ title: Publications
 permalink: /publications/
 redirect_from: /research.html
 ---
-    <h2>Publications
-      {%- if site.author.googlescholar and site.author.googlescholar != "" %}
-      <a href="{{ site.author.googlescholar }}"><small>[Google Scholar]</small></a>
-      {%- endif %}
-      <button class="button-4" type="button" id="btn_selected" aria-pressed="false"><small>[Show Selected]</small></button>
-      <button class="button-4" type="button" id="btn_all" aria-pressed="true"><small>[Show All]</small></button>
-    </h2>
+{%- comment -%} Topic buttons: every distinct entry of `tags:` in _data/publications.yml, in order of first use. {%- endcomment -%}
+{%- assign topics = "" | split: "" -%}
+{%- for pub in site.data.publications -%}
+  {%- if pub.tags -%}{%- assign topics = topics | concat: pub.tags -%}{%- endif -%}
+{%- endfor -%}
+{%- assign topics = topics | uniq %}
+      <section id="publications">
+        <div class="head">
+          <h1>Publications</h1>
+          {%- if site.author.googlescholar and site.author.googlescholar != "" %}
+          <a class="act" href="{{ site.author.googlescholar }}">{% include icon.html name="scholar" %}Google Scholar</a>
+          {%- endif %}
+        </div>
 
-    <!-- All entries in _data/publications.yml -->
-    {% include publication-list.html id="pub-list" %}
+        <!-- Filters; they work with JavaScript, so they stay hidden until site.js shows them -->
+        <div class="filters" id="pub-filters" hidden>
+          <div class="seg" role="group" aria-label="Which papers">
+            <button type="button" data-mode="sel" aria-pressed="false">Selected</button>
+            <button type="button" data-mode="all" aria-pressed="true">All</button>
+          </div>
+          {%- if topics.size > 0 %}
+          <div class="topics" role="group" aria-label="Topic">
+            <button type="button" data-topic="*" aria-pressed="true">Any topic</button>
+            {%- for t in topics %}
+            <button type="button" data-topic="{{ t | slugify }}" aria-pressed="false">{{ t }}</button>
+            {%- endfor %}
+          </div>
+          {%- endif %}
+          <span class="count" id="pubs-count" aria-live="polite"></span>
+        </div>
 
-    <script>
-      (function () {
-        var items = document.querySelectorAll('#pub-list > li');
-        var btnSelected = document.getElementById('btn_selected');
-        var btnAll = document.getElementById('btn_all');
-        function show(selectedOnly) {
-          for (var i = 0; i < items.length; i++) {
-            items[i].hidden = selectedOnly && !items[i].classList.contains('paper_wrapper_selected');
-          }
-          btnSelected.setAttribute('aria-pressed', String(selectedOnly));
-          btnAll.setAttribute('aria-pressed', String(!selectedOnly));
-        }
-        btnSelected.addEventListener('click', function () { show(true); });
-        btnAll.addEventListener('click', function () { show(false); });
-      })();
-    </script>
+        <!-- All entries in _data/publications.yml -->
+        <div class="pubs" id="pubs">
+        {%- for pub in site.data.publications %}
+          {% include pub-card.html pub=pub hl="h2" %}
+        {%- endfor %}
+        </div>
+        <p class="empty" id="pubs-empty" hidden>No papers match these filters.</p>
+      </section>

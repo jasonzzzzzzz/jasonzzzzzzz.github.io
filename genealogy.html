@@ -1,60 +1,37 @@
 ---
-layout: null
 title: Academic Genealogy
 permalink: /genealogy/
 redirect_from: /geneology.html
 ---
-<html>
-  <head>
-    <meta charset="utf-8">
-    <title>Academic Genealogy - Jiechen Zhao</title>
-    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
-    <script type="text/javascript">
-      google.charts.load('current', {packages:["orgchart"]});
-      google.charts.setOnLoadCallback(drawChart);
+{%- assign g = site.data.genealogy %}
+      <!-- The names, schools and years are in _data/genealogy.yml -->
+      <section id="genealogy">
+        <h1>Academic genealogy</h1>
+        <p class="note">Each person advised the person listed above them. Degrees are Ph.D. unless noted.</p>
 
-      function drawChart() {
-        var data = new google.visualization.DataTable();
-        data.addColumn('string', 'Name');
-        data.addColumn('string', 'Advisor');
+        <ol class="tl trunk">
+          <li class="me"><span class="nm">{{ site.author.name }}</span></li>
+          <li><span class="nm">{{ g.advisor.name }}</span><span class="mt">{{ g.advisor.school }} · {{ g.advisor.year }}{% if g.advisor.degree %} · {{ g.advisor.degree }}{% endif %}</span></li>
+        </ol>
 
-        // For each orgchart box, provide the name, manager, and tooltip to show.
-        data.addRows([
-                        [{v:'Jiechen Zhao', f:'<div style="font-weight:bold;">Jiechen Zhao </div>'},''],
-                        [{v:'Natalie Enright Jerger', f:'<div style="font-weight:bold;">Natalie Enright Jerger </div> UW-Madison, 2009, Ph.D.'},'Jiechen Zhao'],
-                        [{v:'Mikko H Lipasti', f:'<div style="font-weight:bold;">Mikko H Lipasti </div> CMU, 1997, Ph.D.'},'Natalie Enright Jerger'],
-                        [{v:'Li-Shiuan Peh', f:'<div style="font-weight:bold;">Li-Shiuan Peh </div> Stanford, 2001, Ph.D.'},'Natalie Enright Jerger'],
-                        [{v:'John Paul Shen', f:'<div style="font-weight:bold;">John Paul Shen </div> USC, 1981, Ph.D.'},'Mikko H Lipasti'],
-                        [{v:'John P. Hayes', f:'<div style="font-weight:bold;">John P. Hayes </div> UIUC, 1970, Ph.D.'},'John Paul Shen'],
-                        [{v:'Gernot Albert Metze', f:'<div style="font-weight:bold;">Gernot Albert Metze </div> UIUC, 1958, Ph.D.'},'John P. Hayes'],
-                        [{v:'Sundaram Seshu', f:'<div style="font-weight:bold;">Sundaram Seshu </div> UIUC, 1955, Ph.D.'},'Gernot Albert Metze'],
-                        [{v:'Willis Laurens Emery', f:'<div style="font-weight:bold;">Willis Laurens Emery </div> ISU, 1947, Ph.D.'},'Sundaram Seshu'],
-                        [{v:'John Douglas Ryder', f:'<div style="font-weight:bold;">John Douglas Ryder  </div> ISU, 1944, Ph.D.'},'Willis Laurens Emery'],
-                        [{v:'Wallace L. Cassell', f:'<div style="font-weight:bold;">Wallace L. Cassell </div> Colorado, 1928, M.S.'},'John Douglas Ryder'],
-			[{v:'Unknown', f:'<div style="font-weight:bold;">Unknown</div>'},'Wallace L. Cassell'],
-                        [{v:'William James Dally', f:'<div style="font-weight:bold;">William James Dally </div> Caltech, 1986, Ph.D.'},'Li-Shiuan Peh'],
-                        [{v:'Charles Lewis Seitz', f:'<div style="font-weight:bold;">Charles Lewis Seitz </div> MIT, 1971, Ph.D.'},'William James Dally'],
-                        [{v:'Donald Eugene Troxel', f:'<div style="font-weight:bold;">Donald Eugene Troxel </div> MIT, 1962, Ph.D.'},'Charles Lewis Seitz'],
-                        [{v:'Samuel Jefferson Mason', f:'<div style="font-weight:bold;">Samuel Jefferson Mason </div> MIT, 1952, Ph.D.'},'Donald Eugene Troxel'],
-                        [{v:'Ernst Adolph Guillemin', f:'<div style="font-weight:bold;">Ernst Adolph Guillemin </div> LMU Munchen, 1926, Ph.D.'},'Samuel Jefferson Mason'],
-                        [{v:'Arnold Johannes Wilhelm Sommerfeld', f:'<div style="font-weight:bold;">Arnold Johannes Wilhelm Sommerfeld </div> Konigsberg, 1891, Ph.D.'},'Ernst Adolph Guillemin'],
-                        [{v:'C. L. Ferdinand (Carl Louis) Lindemann', f:'<div style="font-weight:bold;">C. L. Ferdinand (Carl Louis) Lindemann </div> FAU Erlangen-Nurnberg, 1873, Ph.D.'},'Arnold Johannes Wilhelm Sommerfeld'],
-                        [{v:'C. Felix (Christian) Klein', f:'<div style="font-weight:bold;">C. Felix (Christian) Klein</div> Rheinische FWU Bonn, 1868, Ph.D.'},'Arnold Johannes Wilhelm Sommerfeld'],
-                        [{v:'Julius Plücker', f:'<div style="font-weight:bold;">Julius Plucker </div> PU Marburg, 1823, Ph.D.'},'C. Felix (Christian) Klein'],
-                        [{v:'Rudolf Otto Sigismund Lipschitz', f:'<div style="font-weight:bold;">Rudolf Otto Sigismund Lipschitz </div> Universitat Berlin, 1853, Ph.D.'},'C. Felix (Christian) Klein'],
-        		[{v:'Gustav Peter Lejeune Dirichlet', f:'<div style="font-weight:bold;">Gustav Peter Lejeune Dirichlet </div> Rheinische FWU Bonn, 1827, Ph.D.'},'Rudolf Otto Sigismund Lipschitz'],
-			[{v:'Simeon Denis Poisson', f:'<div style="font-weight:bold">Simeon Denis Poisson </div>Ecole Polytechnique, 1800, Ph.D.'},'Gustav Peter Lejeune Dirichlet'],
-	]);
-
-        // Create the chart.
-        var chart = new google.visualization.OrgChart(document.getElementById('chart_div'));
-        // Draw the chart, setting the allowHtml option to true for the tooltips.
-        chart.draw(data, {allowHtml:true});
-      }
-   </script>
-    </head>
-  <body>
-    <div id="chart_div"></div>
-  </body>
-</html>
-
+        <div class="branches">
+          {%- for b in g.branches %}
+          <div class="branch">
+            <h2>{{ b.title }}</h2>
+            <ol class="tl">
+              {%- for p in b.people %}
+              <li{% if p.name == "Unknown" %} class="unknown"{% endif %}>
+                <span class="nm">{{ p.name }}</span>
+                {%- if p.school or p.year %}
+                <span class="mt">{{ p.school }}{% if p.school and p.year %} · {% endif %}{{ p.year }}{% if p.degree %} · {{ p.degree }}{% endif %}</span>
+                {%- endif %}
+                {%- if p.also %}
+                <span class="also">and <span class="nm">{{ p.also.name }}</span><span class="mt">{{ p.also.school }}{% if p.also.school and p.also.year %} · {% endif %}{{ p.also.year }}{% if p.also.degree %} · {{ p.also.degree }}{% endif %}</span></span>
+                {%- endif %}
+              </li>
+              {%- endfor %}
+            </ol>
+          </div>
+          {%- endfor %}
+        </div>
+      </section>

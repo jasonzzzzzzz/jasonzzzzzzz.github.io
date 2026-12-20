@@ -5,10 +5,17 @@
 #             and your own name is bolded automatically
 #   venue:    the venue line, written exactly as it should appear
 #   year:     publication year
-#   selected: true  -> shown on the home page and under [Show Selected]
+#   selected: true  -> shown on the home page and under [Selected]
 #             false -> shown only on the Publications page
-#   links:    optional list of {label, url}; label is shown as [label].
+#   badge:    short venue name for the square tag next to the paper (e.g. MICRO)
+#   kind:     conference, workshop or preprint; sets the tag's colour
+#   tags:     topics; each distinct topic becomes a filter button on the
+#             Publications page. Reuse the exact same wording to group papers.
+#   links:    optional list of {label, url}. pdf and slide get icons and are
+#             shown as "PDF" and "Slides"; any other label is shown as written.
 #             Local files: put them in papers/ and use url: /papers/<file>.pdf
+#   bibtex:   optional; adds a [BibTeX] button with a Copy button. Paste the
+#             entry under `bibtex: |`, indented two spaces more than `bibtex`.
 #   note:     optional line shown in red under the entry (e.g. an award)
 
 - title: "Accelerator-as-a-Service in Public Clouds: An Intra-Host Traffic Management View for Performance Isolation in the Wild"
@@ -16,68 +23,169 @@
   venue: "arXiv preprint arXiv:2407.10098"
   year: 2024
   selected: true
+  badge: arXiv
+  kind: preprint
+  tags: [Cloud systems]
   links:
     - { label: arXiv, url: "https://arxiv.org/abs/2407.10098" }
+  bibtex: |
+    @article{zhao:2024:arxiv:aaas,
+      author  = {Zhao, Jiechen and Shu, Ran and Lim, Katie and Anderson, Tom and
+                 Gao, Mingyu and Enright Jerger, Natalie},
+      title   = {{Accelerator-as-a-Service in Public Clouds: An Intra-Host Traffic
+                 Management View for Performance Isolation in the Wild}},
+      journal = {arXiv preprint arXiv:2407.10098},
+      year    = {2024}
+    }
 
 - title: "SmartNIC-enabled Live Migration for Storage Optimized VMs with Pyrocumulus"
   authors: [Jiechen Zhao, Ran Shu, Lei Qu, Ziyue Yang, Rui Ma, Natalie Enright Jerger, Derek Chiou, Peng Cheng, Yongqiang Xiong]
   venue: "To appear: 23rd USENIX Symposium on Networked Systems Design and Implementation (NSDI), 2026."
   year: 2026
   selected: true
+  badge: NSDI
+  kind: conference
+  tags: [Cloud systems]
+  bibtex: |
+    @inproceedings{zhao:2026:nsdi:pyrocumulus,
+      author    = {Zhao, Jiechen and Shu, Ran and Qu, Lei and Yang, Ziyue and Ma, Rui and
+                   Enright Jerger, Natalie and Chiou, Derek and Cheng, Peng and Xiong, Yongqiang},
+      title     = {{SmartNIC-enabled Live Migration for Storage Optimized VMs with Pyrocumulus}},
+      booktitle = {23rd USENIX Symposium on Networked Systems Design and Implementation (NSDI)},
+      year      = {2026}
+    }
 
 - title: "Youmu: Efficient Columnar Data Pipeline for LLM Training"
   authors: [Tianle Zhong, Jiechen Zhao, Qiang Su, Geoffrey C. Fox]
   venue: "8th Machine Learning and Systems (MLSys), 2025."
   year: 2025
   selected: true
+  badge: MLSys
+  kind: conference
+  tags: [ML systems]
   links:
     - { label: pdf, url: /papers/mlsys25-columnar-training-dataset-io.pdf }
+  bibtex: |
+    @inproceedings{zhong:2025:mlsys:youmu,
+      author    = {Zhong, Tianle and Zhao, Jiechen and Su, Qiang and Fox, Geoffrey C.},
+      title     = {{Youmu: Efficient Columnar Data Pipeline for LLM Training}},
+      booktitle = {Proceedings of the 8th Conference on Machine Learning and Systems (MLSys)},
+      year      = {2025}
+    }
 
 - title: "SmartNIC-enabled Live Migration for Storage Optimized VMs"
   authors: [Jiechen Zhao, Ran Shu, Lei Qu, Ziyue Yang, Natalie Enright Jerger, Derek Chiou, Peng Cheng, Yongqiang Xiong]
   venue: "15th ACM SIGOPS Asia-Pacific Workshop on Systems (APSys), 2024."
   year: 2024
   selected: false
+  badge: APSys
+  kind: workshop
+  tags: [Cloud systems]
   links:
     - { label: pdf, url: /papers/smartnic-livemigration-apsys24.pdf }
+  bibtex: |
+    @inproceedings{zhao:2024:apsys:livemigration,
+      author    = {Zhao, Jiechen and Shu, Ran and Qu, Lei and Yang, Ziyue and
+                   Enright Jerger, Natalie and Chiou, Derek and Cheng, Peng and Xiong, Yongqiang},
+      title     = {{SmartNIC-enabled Live Migration for Storage Optimized VMs}},
+      booktitle = {Proceedings of the 15th ACM SIGOPS Asia-Pacific Workshop on Systems (APSys)},
+      year      = {2024}
+    }
 
 - title: "Optimizing Data I/O for LLM Datasets on Remote Storage"
   authors: [Tianle Zhong, Jiechen Zhao, Qiang Su, Geoffrey C. Fox]
   venue: "AIOps at ACM International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS), 2024."
   year: 2024
   selected: true
+  badge: AIOps
+  kind: workshop
+  tags: [ML systems]
+  bibtex: |
+    @inproceedings{zhong:2024:aiops:dataio,
+      author    = {Zhong, Tianle and Zhao, Jiechen and Su, Qiang and Fox, Geoffrey C.},
+      title     = {{Optimizing Data I/O for LLM Datasets on Remote Storage}},
+      booktitle = {AIOps Workshop at the ACM International Conference on Architectural Support
+                   for Programming Languages and Operating Systems (ASPLOS)},
+      year      = {2024}
+    }
 
 - title: "Rinas: Training with Dataset Shuffling Can Be General and Fast"
   authors: [Tianle Zhong, Jiechen Zhao, Qiang Su, Geoffrey C. Fox]
   venue: "arXiv preprint arXiv:2312.02368"
   year: 2023
   selected: true
+  badge: arXiv
+  kind: preprint
+  tags: [ML systems]
   links:
     - { label: arXiv, url: "https://arxiv.org/abs/2312.02368" }
+  bibtex: |
+    @article{zhong:2023:arxiv:rinas,
+      author  = {Zhong, Tianle and Zhao, Jiechen and Su, Qiang and Fox, Geoffrey C.},
+      title   = {{Rinas: Training with Dataset Shuffling Can Be General and Fast}},
+      journal = {arXiv preprint arXiv:2312.02368},
+      year    = {2023}
+    }
 
 - title: "The Case of Unsustainable CPU Affinity"
   authors: [Jiechen Zhao, Katie Lim, Tom Anderson, Natalie Enright Jerger]
   venue: "2nd Workshop on Sustainable Computer Systems Design and Implementation (HotCarbon), 2023."
   year: 2023
   selected: true
+  badge: HotCarbon
+  kind: workshop
+  tags: [Sustainability]
   links:
     - { label: pdf, url: /papers/unsustainable-affinity-hotcarbon23.pdf }
     - { label: slide, url: /papers/hotcarbon23-unsustainable-affinity-slide-public.pdf }
+  bibtex: |
+    @inproceedings{zhao:2023:hotcarbon:affinity,
+      author    = {Zhao, Jiechen and Lim, Katie and Anderson, Tom and Enright Jerger, Natalie},
+      title     = {{The Case of Unsustainable CPU Affinity}},
+      booktitle = {Proceedings of the 2nd Workshop on Sustainable Computer Systems Design
+                   and Implementation (HotCarbon)},
+      year      = {2023}
+    }
 
 - title: "Altocumulus: Scalable Scheduling for Nanosecond-scale Remote Procedure Calls"
   authors: [Jiechen Zhao, Iris Uwizeyimana, Karthik Ganesan, Mark C. Jeffrey, Natalie Enright Jerger]
   venue: "55th IEEE/ACM International Symposium on Microarchitecture (MICRO), 2022."
   year: 2022
   selected: true
+  badge: MICRO
+  kind: conference
+  tags: [Architecture]
   links:
     - { label: pdf, url: "https://www.eecg.utoronto.ca/~mcj/papers/2022.altocumulus.micro.pdf" }
     - { label: slide, url: /papers/altocumulus-slide-micro22-public.pdf }
+  bibtex: |
+    @inproceedings{zhao:2022:micro:altocumulus,
+      author    = {Zhao, Jiechen and Uwizeyimana, Iris and Ganesan, Karthik and
+                   Jeffrey, Mark C. and Enright Jerger, Natalie},
+      title     = {{Altocumulus: Scalable Scheduling for Nanosecond-scale Remote Procedure Calls}},
+      booktitle = {Proceedings of the 55th IEEE/ACM International Symposium
+                   on Microarchitecture (MICRO)},
+      month     = {October},
+      year      = {2022}
+    }
 
 - title: "What Can Chiplets Bring to Multi-Tenant Clouds?"
   authors: [Jiechen Zhao, Natalie Enright Jerger, Mingyu Gao]
   venue: "1st Workshop on Cloud, IEEE/ACM International Symposium on Microarchitecture (MICRO), 2021."
   year: 2021
   selected: true
+  badge: Cloud@MICRO
+  kind: workshop
+  tags: [Architecture, Cloud systems]
   links:
     - { label: pdf, url: "http://people.iiis.tsinghua.edu.cn/~gaomy/pubs/chiplet.cloud_micro21.pdf" }
     - { label: slide, url: /papers/Chiplet-Slide.pdf }
+  bibtex: |
+    @inproceedings{zhao:2021:micro:chipletcloud,
+      author    = {Zhao, Jiechen and Enright Jerger, Natalie and Gao, Mingyu},
+      title     = {{What Can Chiplets Bring to Multi-Tenant Clouds?}},
+      booktitle = {Proceedings of the 54th IEEE/ACM International Symposium on Microarchitecture
+                   (MICRO), Cloud@MICRO-54 Workshop},
+      month     = {October},
+      year      = {2021}
+    }

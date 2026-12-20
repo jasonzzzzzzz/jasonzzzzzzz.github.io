@@ -8,15 +8,22 @@ baseurl: ""
 repository: "jasonzzzzzzz/jasonzzzzzzz.github.io"
 lang: en
 
-# Header block (photo, name, the two lines under the name)
+# Sidebar (photo, name, the two lines under the name, link buttons, clock).
+# A button is shown only when its value is filled in.
 author:
   name: "Jiechen Zhao"         # also used to bold your name in author lists
   headline: "PhD"
   affiliation: "University of Toronto"
   photo: /assets/img/jiechen-informal.jpeg
-  googlescholar: ""            # full profile URL; when set, "[Google Scholar]" appears on the Publications page
+  avatar: /assets/img/jiechen-avatar.jpg   # square crop of the photo, shown in the round frame
+  email: ""                    # e.g. "name@mail.utoronto.ca"; the page assembles it with JavaScript so it is not plain text in the HTML
+  googlescholar: ""            # full profile URL; also adds a "Google Scholar" button on the Publications page
+  github: "jasonzzzzzzz"       # GitHub username
+  linkedin: ""                 # full profile URL
+  location: "Toronto"          # shown with your local time at the bottom of the sidebar
+  timezone: "America/Toronto"  # empty hides the clock
 
-# The "CV" link on the home page appears only when this file exists in the repo.
+# The "CV" button appears only when this file exists in the repo.
 cv: /files/cv.pdf
 
 # Google Analytics 4 measurement ID (looks like G-XXXXXXXXXX). Empty = no analytics.

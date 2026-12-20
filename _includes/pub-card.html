@@ -1,0 +1,59 @@
+{%- comment -%}
+  One publication card. Usage: {% include pub-card.html pub=pub hl="h3" %}
+    pub - an entry of _data/publications.yml
+    hl  - heading tag for the paper title (default h3)
+  Author names are linked using _data/people.yml; your own name (author.name in
+  _config.yml) is shown in bold.
+{%- endcomment -%}
+{%- assign pub = include.pub -%}
+{%- assign hl = include.hl | default: "h3" -%}
+{%- assign uid = pub.title | slugify -%}
+{%- capture topics -%}{%- for t in pub.tags -%}{{ t | slugify }} {% endfor -%}{%- endcapture -%}
+{%- assign badge_len = pub.badge | append: "" | size -%}
+<article class="pub" data-selected="{% if pub.selected %}true{% else %}false{% endif %}" data-topics="{{ topics | strip }}">
+      {%- if pub.badge %}
+      <div class="badge{% if pub.kind == 'workshop' %} ws{% elsif pub.kind == 'preprint' %} pre{% endif %}" style="--n:{{ badge_len }}"{% if pub.kind %} title="{{ pub.kind | capitalize }}"{% endif %}>{{ pub.badge }}<small>{{ pub.year }}</small></div>
+      {%- else %}
+      <div class="badge" style="--n:4">{{ pub.year }}</div>
+      {%- endif %}
+      <div class="pub-body">
+        <{{ hl }} class="pt">{{ pub.title }}</{{ hl }}>
+        <p class="au">
+          {%- for name in pub.authors -%}
+            {%- unless forloop.first -%}{%- if forloop.last -%}{{ " and " }}{%- else -%}{{ ", " }}{%- endif -%}{%- endunless -%}
+            {%- assign person_url = site.data.people[name] -%}
+            {%- if name == site.author.name -%}<strong>{{ name }}</strong>
+            {%- elsif person_url -%}<a href="{{ person_url }}">{{ name }}</a>
+            {%- else -%}{{ name }}
+            {%- endif -%}
+          {%- endfor -%}
+        </p>
+        <p class="ve">{{ pub.venue }}</p>
+        {%- if pub.note %}
+        <p class="pnote">{{ pub.note }}</p>
+        {%- endif %}
+        {%- if pub.links or pub.bibtex %}
+        <div class="acts">
+          {%- for link in pub.links %}
+            {%- assign key = link.label | downcase -%}
+            {%- assign text = link.label -%}
+            {%- assign icon = "link" -%}
+            {%- case key -%}
+              {%- when "pdf" -%}{%- assign text = "PDF" -%}{%- assign icon = "pdf" -%}
+              {%- when "slide", "slides" -%}{%- assign text = "Slides" -%}{%- assign icon = "slides" -%}
+              {%- when "code", "github", "artifact" -%}{%- assign icon = "code" -%}
+              {%- when "video", "talk" -%}{%- assign icon = "video" -%}
+            {%- endcase -%}
+            {%- if link.url contains "://" -%}{%- assign href = link.url -%}{%- else -%}{%- assign href = link.url | relative_url -%}{%- endif %}
+          <a class="act" href="{{ href }}">{% include icon.html name=icon %}{{ text }}</a>
+          {%- endfor %}
+          {%- if pub.bibtex %}
+          <button class="act" type="button" data-bib aria-expanded="false" aria-controls="bib-{{ uid }}">{% include icon.html name="bib" %}BibTeX</button>
+          {%- endif %}
+        </div>
+        {%- endif %}
+      </div>
+      {%- if pub.bibtex %}
+      <div class="bib" id="bib-{{ uid }}" hidden><button class="act copy" type="button">Copy</button><pre>{{ pub.bibtex | strip | xml_escape }}</pre></div>
+      {%- endif %}
+    </article>

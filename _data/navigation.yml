@@ -1,5 +1,16 @@
-# Tabs in the navigation bar, left to right.
-- title: Home
-  url: /
+# Links in the sidebar, top to bottom.
+#   title:    link text
+#   url:      where it goes; /#news jumps to that section of the home page
+#   section:  id of a section; the link is highlighted while that section is on screen
+- title: About
+  url: /#about
+  section: about
+- title: News
+  url: /#news
+  section: news
 - title: Publications
   url: /publications/
+  section: publications
+- title: Genealogy
+  url: /genealogy/
+  section: genealogy

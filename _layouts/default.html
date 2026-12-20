@@ -5,36 +5,35 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% seo %}
-  <link rel="stylesheet" href="{{ '/assets/css/normalize.css' | relative_url }}">
+  <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
   <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito">
-  <meta name="theme-color" content="#fafafa">
+  <meta name="theme-color" content="#1E3765" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#13213d" media="(prefers-color-scheme: dark)">
+  <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
   {%- include analytics.html %}
 </head>
 
 <body>
+  <a class="skip" href="#content">Skip to content</a>
+  <div class="shell">
 
-  <!-- Header: photo, name, title. Edit these in _config.yml (author:) -->
-  <div id="introduction-wrapper">
-    <img id="main-profile-pic" src="{{ site.author.photo | relative_url }}" alt="{{ site.author.name }}">
-    <div id="bio">
-      <h1>{{ site.author.name }}</h1>
-      <p class="bio-line">{{ site.author.headline }}</p>
-      <p class="bio-line">{{ site.author.affiliation }}</p>
-    </div>
-  </div>
+  <!-- Sidebar: photo, name, buttons, navigation. Edit in _config.yml (author:) and _data/navigation.yml -->
+  {% include sidebar.html %}
 
-  <!-- Navigation bar. Edit the tabs in _data/navigation.yml -->
-  <nav id="menu">
-    {%- for item in site.data.navigation %}
-    <div{% if page.url == item.url %} class="now"{% endif %}><a href="{{ item.url | relative_url }}">{{ item.title }}</a></div>
-    {%- endfor %}
-  </nav>
-
-  <div id="main">
+  <main class="main" id="content">
+    <div class="col">
 {{ content }}
-  </div>
+      <footer class="foot">
+        <span><i>Fiat Lux.</i></span>
+        <span>Updated {{ site.time | date: "%B %Y" }}</span>
+      </footer>
+    </div>
+  </main>
 
+  </div>
 </body>
 
 </html>

@@ -1,0 +1,46 @@
+# Academic genealogy, shown on /genealogy/.
+#
+# `advisor` is your advisor. Each branch then follows one of your advisor's
+# advisors back in time: every person in `people` advised the person listed
+# just above them. When someone had two advisors, list the one whose line
+# continues and put the other under `also`.
+#   name, school, year:  shown for each person
+#   degree:              only needed when it is not a Ph.D.
+
+advisor:
+  name: Natalie Enright Jerger
+  school: UW-Madison
+  year: 2009
+
+branches:
+  - title: Through Mikko H Lipasti
+    people:
+      - { name: Mikko H Lipasti, school: CMU, year: 1997 }
+      - { name: John Paul Shen, school: USC, year: 1981 }
+      - { name: John P. Hayes, school: UIUC, year: 1970 }
+      - { name: Gernot Albert Metze, school: UIUC, year: 1958 }
+      - { name: Sundaram Seshu, school: UIUC, year: 1955 }
+      - { name: Willis Laurens Emery, school: ISU, year: 1947 }
+      - { name: John Douglas Ryder, school: ISU, year: 1944 }
+      - { name: Wallace L. Cassell, school: Colorado, year: 1928, degree: M.S. }
+      - { name: Unknown }
+
+  - title: Through Li-Shiuan Peh
+    people:
+      - { name: Li-Shiuan Peh, school: Stanford, year: 2001 }
+      - { name: William James Dally, school: Caltech, year: 1986 }
+      - { name: Charles Lewis Seitz, school: MIT, year: 1971 }
+      - { name: Donald Eugene Troxel, school: MIT, year: 1962 }
+      - { name: Samuel Jefferson Mason, school: MIT, year: 1952 }
+      - { name: Ernst Adolph Guillemin, school: LMU München, year: 1926 }
+      - { name: Arnold Johannes Wilhelm Sommerfeld, school: Königsberg, year: 1891 }
+      - name: C. Felix (Christian) Klein
+        school: Rheinische FWU Bonn
+        year: 1868
+        also: { name: C. L. Ferdinand (Carl Louis) Lindemann, school: FAU Erlangen-Nürnberg, year: 1873 }
+      - name: Rudolf Otto Sigismund Lipschitz
+        school: Universität Berlin
+        year: 1853
+        also: { name: Julius Plücker, school: PU Marburg, year: 1823 }
+      - { name: Gustav Peter Lejeune Dirichlet, school: Rheinische FWU Bonn, year: 1827 }
+      - { name: Siméon Denis Poisson, school: École Polytechnique, year: 1800 }

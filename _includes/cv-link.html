@@ -1,8 +1,0 @@
-{%- comment -%}
-  Shows the centered "CV" link only if the file named by `cv:` in _config.yml exists,
-  so the page never links to a missing CV.
-{%- endcomment -%}
-{%- assign cv_file = site.static_files | where: "path", site.cv | first -%}
-{%- if cv_file %}
-  <p class="centered"><a href="{{ site.cv | relative_url }}">CV</a></p>
-{%- endif -%}

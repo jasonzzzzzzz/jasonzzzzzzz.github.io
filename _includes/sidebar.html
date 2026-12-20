@@ -1,0 +1,53 @@
+{%- comment -%}
+  The blue sidebar: photo, name, link buttons, navigation, local time.
+  Settings live in _config.yml (author:), links in _data/navigation.yml.
+  A button appears only when its setting is filled in.
+{%- endcomment -%}
+{%- assign a = site.author -%}
+{%- assign avatar = a.avatar | default: a.photo -%}
+{%- assign cv_file = site.static_files | where: "path", site.cv | first -%}
+{%- capture pills -%}
+  {%- if a.email and a.email != "" -%}
+    {%- assign em = a.email | split: "@" %}
+      <a class="pill" data-user="{{ em[0] }}" data-host="{{ em[1] }}">{% include icon.html name="mail" %}Email</a>
+  {%- endif -%}
+  {%- if cv_file %}
+      <a class="pill" href="{{ site.cv | relative_url }}">{% include icon.html name="cv" %}CV</a>
+  {%- endif -%}
+  {%- if a.googlescholar and a.googlescholar != "" %}
+      <a class="pill" href="{{ a.googlescholar }}">{% include icon.html name="scholar" %}Scholar</a>
+  {%- endif -%}
+  {%- if a.github and a.github != "" %}
+      <a class="pill" href="https://github.com/{{ a.github }}">{% include icon.html name="code" %}GitHub</a>
+  {%- endif -%}
+  {%- if a.linkedin and a.linkedin != "" %}
+      <a class="pill" href="{{ a.linkedin }}">{% include icon.html name="linkedin" %}LinkedIn</a>
+  {%- endif -%}
+{%- endcapture -%}
+{%- assign pills = pills | strip -%}
+<aside class="side">
+    <div class="side-in">
+      {%- if avatar %}
+      <img class="avatar" src="{{ avatar | relative_url }}" alt="Photo of {{ a.name }}" width="400" height="400">
+      {%- endif %}
+      {%- if page.url == "/" %}
+      <h1 class="name">{{ a.name }}</h1>
+      {%- else %}
+      <p class="name"><a href="{{ '/' | relative_url }}">{{ a.name }}</a></p>
+      {%- endif %}
+      <p class="role">{{ a.headline }}{% if a.headline and a.affiliation %}<br>{% endif %}{{ a.affiliation }}</p>
+      {%- if pills != "" %}
+      <div class="pills">
+      {{ pills }}
+      </div>
+      {%- endif %}
+      <nav class="nav" aria-label="Site">
+        {%- for item in site.data.navigation %}
+        <a href="{{ item.url | relative_url }}"{% if item.section %} data-section="{{ item.section }}"{% endif %}{% if page.url == item.url %} class="on" aria-current="page"{% endif %}>{{ item.title }}</a>
+        {%- endfor %}
+      </nav>
+      {%- if a.timezone and a.timezone != "" %}
+      <p class="clock" data-tz="{{ a.timezone }}">{{ a.location }}<span></span></p>
+      {%- endif %}
+    </div>
+  </aside>

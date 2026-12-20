@@ -1,45 +1,53 @@
 ---
 ---
-    <div>
-      <!-- About me: plain HTML paragraphs, edit freely -->
-      <p>I am a PhD graduate student at the University of Toronto, and I am fortunate to be supervised by <a href="https://www.eecg.utoronto.ca/~enright/">Natalie Enright Jerger</a>.</p>
+      <section id="about">
+        <h2>About</h2>
+        <!-- About me: plain HTML paragraphs, edit freely. The first one (class="lede") is set larger. -->
+        <p class="lede">I am a PhD graduate student at the University of Toronto, and I am fortunate to be supervised by <a href="https://www.eecg.utoronto.ca/~enright/">Natalie Enright Jerger</a>.</p>
 
-      <p>Generally, I am interested in solving problems relating to software infrastructure and heterogeneous hardware in data centers, including cloud systems, machine learning systems, and agentic systems.</p>
+        <p>Generally, I am interested in solving problems relating to software infrastructure and heterogeneous hardware in data centers, including cloud systems, machine learning systems, and agentic systems.</p>
 
-      <p>I worked as a Research Intern at Microsoft Research.</p>
+        <p>I worked as a Research Intern at Microsoft Research.</p>
 
-      <p>Fiat Lux.</p>
+        <p>Click <a href="{{ '/genealogy/' | relative_url }}">here</a> to see my academic genealogy, all the way back to the 19th century!</p>
 
-      <p>Click <a href="{{ '/genealogy/' | relative_url }}">here</a> to see my academic genealogy, all the way back to the 19th century!</p>
-      {% include cv-link.html %}
-      <p class="quote">Solving a problem simply means<br>
-        representing it so as to<br>
-        make the solution transparent.<br>
-        -- Herbert Simon, Sciences of the Artificial</p>
-    </div>
+        <h3 class="sub">Research interests</h3>
+        <!-- Edit in _data/interests.yml -->
+        <ul class="tags">
+        {%- for interest in site.data.interests %}
+          <li>{{ interest }}</li>
+        {%- endfor %}
+        </ul>
 
-    <div>
-      <h2>Recent News</h2>
-      <!-- Edit in _data/news.yml -->
-      <ul class="list_no_dot">
-      {%- for item in site.data.news %}
-        <li>{{ item.date }} --- {{ item.text }}</li>
-      {%- endfor %}
-      </ul>
-    </div>
+        <blockquote class="quote">
+          <p>Solving a problem simply means representing it so as to make the solution transparent.</p>
+          <cite>Herbert Simon, Sciences of the Artificial</cite>
+        </blockquote>
+      </section>
 
-    <div>
-      <h2>Research Interests</h2>
-      <!-- Edit in _data/interests.yml -->
-      <ul class="list_no_dot">
-      {%- for interest in site.data.interests %}
-        <li>{{ interest }}</li>
-      {%- endfor %}
-      </ul>
-    </div>
+      <section id="news">
+        <h2>News</h2>
+        <!-- Edit in _data/news.yml. The newest 6 items show; older ones open with "Show earlier news". -->
+        <ul class="news" id="newslist">
+        {%- for item in site.data.news %}
+          <li{% if forloop.index > 6 %} class="old"{% endif %}><span class="d">{{ item.date }}</span><span>{{ item.text }}</span></li>
+        {%- endfor %}
+        </ul>
+        {%- if site.data.news.size > 6 %}
+        <button class="more" type="button" id="morenews" aria-expanded="false" aria-controls="newslist">Show earlier news</button>
+        {%- endif %}
+      </section>
 
-    <div>
-      <h2>Publications</h2>
-      <!-- Entries with `selected: true` in _data/publications.yml -->
-      {% include publication-list.html only_selected="yes" list_class="list_no_dot" %}
-    </div>
+      <section id="publications">
+        <div class="head">
+          <h2>Selected publications</h2>
+          <a class="act" href="{{ '/publications/' | relative_url }}">All publications{% include icon.html name="arrow" %}</a>
+        </div>
+        <!-- Entries with `selected: true` in _data/publications.yml -->
+        <div class="pubs">
+        {%- for pub in site.data.publications %}
+          {%- if pub.selected != true %}{% continue %}{% endif %}
+          {% include pub-card.html pub=pub %}
+        {%- endfor %}
+        </div>
+      </section>
